@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор</title>
+<style>
+  body { font-family: sans-serif; background: #1e1e2e; display: flex;
+         justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+  .calc { background: #2a2a3d; padding: 16px; border-radius: 16px; width: 300px; }
+  #display { width: 100%; box-sizing: border-box; font-size: 32px; text-align: right;
+             padding: 14px; border: none; border-radius: 8px; background: #11111b; color: #fff; }
+  .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  button { font-size: 22px; padding: 16px 0; border: none; border-radius: 8px;
+           background: #45475a; color: #fff; }
+  button:active { background: #6c7086; }
+  .op { background: #fab387; color: #000; }
+  .eq { background: #a6e3a1; color: #000; }
+  .clr { background: #f38ba8; color: #000; }
+</style>
+</head>
+<body>
+<div class="calc">
+  <input id="display" value="0" readonly>
+  <div class="keys">
+    <button class="clr" onclick="clearAll()">C</button>
+    <button class="clr" onclick="back()">⌫</button>
+    <button class="op" onclick="add('%')">%</button>
+    <button class="op" onclick="add('/')">÷</button>
+
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button class="op" onclick="add('*')">×</button>
+
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button class="op" onclick="add('-')">−</button>
+
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+    <button class="op" onclick="add('+')">+</button>
+
+    <button onclick="add('0')">0</button>
+    <button onclick="add('.')">.</button>
+    <button class="eq" style="grid-column: span 2" onclick="calc()">=</button>
+  </div>
+</div>
+
+<script>
+  const d = document.getElementById('display');
+
+  function add(ch) {
+    d.value = (d.value === '0' && ch !== '.') ? ch : d.value + ch;
+  }
+  function clearAll() { d.value = '0'; }
+  function back() { d.value = d.value.slice(0, -1) || '0'; }
+
+  function calc() {
+    // разрешаем только цифры и знаки действий
+    if (!/^[0-9+\-*/%.\s]+$/.test(d.value)) { d.value = 'Ошибка'; return; }
+    try {
+      const r = Function('"use strict"; return (' + d.value + ')')();
+      d.value = (isFinite(r)) ? String(Math.round(r * 1e10) / 1e10) : 'Ошибка';
+    } catch (e) {
+      d.value = 'Ошибка';
+    }
+  }
+</script>
+</body>
+</html>
