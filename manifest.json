@@ -1,8 +1,8 @@
 {
   "name": "Калькулятор",
   "short_name": "Калькулятор",
-  "start_url": "/calculator/",
-  "scope": "/calculator/",
+  "start_url": "/Calculator/",
+  "scope": "/Calculator/",
   "display": "standalone",
   "background_color": "#1e1e2e",
   "theme_color": "#1e1e2e",
